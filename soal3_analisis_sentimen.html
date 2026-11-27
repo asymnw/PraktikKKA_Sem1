@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analisis Sentimen Umpan Balik Siswa</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            max-width: 550px;
+            width: 100%;
+        }
+        h1 {
+            font-size: 1.5rem;
+            color: #2c3e50;
+            margin-top: 0;
+            text-align: center;
+        }
+        p.subtitle {
+            text-align: center;
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+        textarea {
+            width: 100%;
+            height: 120px;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-family: inherit;
+            box-sizing: border-box;
+            resize: vertical;
+        }
+        textarea:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 15px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        #hasil {
+            margin-top: 20px;
+            padding: 18px;
+            border-radius: 6px;
+            display: none;
+            line-height: 1.6;
+        }
+        /* Warna latar sesuai klasifikasi skor */
+        .positif {
+            background-color: #d4edda; /* Hijau muda */
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .negatif {
+            background-color: #f8d7da; /* Merah muda */
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .netral {
+            background-color: #fff3cd; /* Kuning muda */
+            color: #856404;
+            border: 1px solid #ffeeba;
+        }
+        .badge {
+            display: inline-block;
+            padding: 2px 8px;
+            margin: 2px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            background-color: rgba(255, 255, 255, 0.7);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Analisis Sentimen Umpan Balik Siswa</h1>
+    <p class="subtitle">Masukkan komentar atau ulasan Anda setelah mengikuti praktik pembelajaran:</p>
+
+    <textarea id="inputKomentar" placeholder="Contoh: Praktik hari ini sangat seru dan materinya jelas sehingga mudah dipahami, meski sempat ada sedikit error."></textarea>
+    
+    <button onclick="analisisSentimen()">Analisis Sentimen</button>
+
+    <div id="hasil"></div>
+</div>
+
+<script>
+    // Daftar kata kunci (minimal 6 kata per kategori)
+    const kata_positif = ['bagus', 'mudah', 'seru', 'paham', 'keren', 'jelas', 'menarik', 'membantu'];
+    const kata_negatif = ['sulit', 'bingung', 'susah', 'error', 'bosan', 'rumit', 'lambat', 'gagal'];
+
+    function analisisSentimen() {
+        const teksInput = document.getElementById('inputKomentar').value.trim();
+        const areaHasil = document.getElementById('hasil');
+
+        if (teksInput === "") {
+            alert("Silakan masukkan komentar umpan balik terlebih dahulu!");
+            return;
+        }
+
+        // Bersihkan tanda baca dan pecah menjadi array kata
+        const kataKomentar = teksInput
+            .toLowerCase()
+            .replace(/[.,\/#!$%\^&\*;:{}=\-_`~()?]/g, "")
+            .split(/\s+/)
+            .filter(kata => kata !== "");
+
+        let skor = 0;
+        let terdeteksiPositif = [];
+        let terdeteksiNegatif = [];
+        let terdeteksiNetral  = [];
+
+        // Periksa setiap kata dalam komentar
+        kataKomentar.forEach(kata => {
+            if (kata_positif.includes(kata)) {
+                skor += 1;
+                terdeteksiPositif.push(kata);
+            } else if (kata_negatif.includes(kata)) {
+                skor -= 1;
+                terdeteksiNegatif.push(kata);
+            } else {
+                // Semua kata selain positif & negatif otomatis dianggap netral (skor +0)
+                terdeteksiNetral.push(kata);
+            }
+        });
+
+        // Tentukan kategori sentimen dan kelas warna latar
+        let kategori = "";
+        let kelasWarna = "";
+
+        if (skor > 0) {
+            kategori = "Sentimen Positif";
+            kelasWarna = "positif";
+        } else if (skor < 0) {
+            kategori = "Sentimen Negatif";
+            kelasWarna = "negatif";
+        } else {
+            kategori = "Sentimen Netral";
+            kelasWarna = "netral";
+        }
+
+        // Format daftar kata kunci yang terdeteksi
+        const listPositif = terdeteksiPositif.length > 0 
+            ? terdeteksiPositif.map(k => `<span class="badge">+ ${k}</span>`).join(" ") 
+            : "<em>Tidak ada</em>";
+            
+        const listNegatif = terdeteksiNegatif.length > 0 
+            ? terdeteksiNegatif.map(k => `<span class="badge">- ${k}</span>`).join(" ") 
+            : "<em>Tidak ada</em>";
+
+        const listNetral = terdeteksiNetral.length > 0 
+            ? terdeteksiNetral.map(k => `<span class="badge">~ ${k}</span>`).join(" ") 
+            : "<em>Tidak ada</em>";
+
+        // Tampilkan hasil ke dalam div
+        areaHasil.className = kelasWarna;
+        areaHasil.style.display = "block";
+        areaHasil.innerHTML = `
+            <strong>Hasil Klasifikasi:</strong> ${kategori} (Skor: ${skor})<br>
+            <strong>Kata Positif Terdeteksi:</strong> ${listPositif}<br>
+            <strong>Kata Negatif Terdeteksi:</strong> ${listNegatif}<br>
+            <strong>Kata Netral Terdeteksi:</strong> ${listNetral}
+        `;
+    }
+</script>
+
+</body>
+</html>
