@@ -11,19 +11,17 @@ basis_pengetahuan = {
     "daftar": "Pendaftaran peserta didik baru dapat dilakukan "
               "melalui bagian administrasi sekolah.",
 
-    "biaya": "Informasi biaya pendaftaran dan pendidikan dapat "
-             "ditanyakan langsung kepada bagian administrasi sekolah.",
+    "biaya": "SMK Informatika Utama adalah sekolah kejuruan 100%"
+    " gratis (beasiswa penuh) yang dinaungi dan didanai oleh Yayasan Baitul Maal (YBM) PLN.",
 
-    "fasilitas": "Sekolah menyediakan fasilitas laboratorium "
-                 "komputer untuk mendukung kegiatan pembelajaran.",
+    "fasilitas": "SMK Informatika Utama menyediakan fasilitas pembelajaran berbasis teknologi terkini "
+    "yang mencakup laboratorium komputer, ruang kelas ber-AC, serta perpustakaan digital.",
 
-    "lokasi": "SMK Informatika Utama berlokasi di Indonesia. "
-              "Silakan hubungi pihak sekolah untuk informasi "
-              "alamat lengkap.",
+    "lokasi": "SMK Informatika Utama berlokasi di Jl. JCC Kompleks PT.PLN P3B Jawa Bali No. 61, "
+            "Kelurahan Krukut, Kecamatan Limo, Kota Depok, Jawa Barat.",
 
-    "laboratorium": "Laboratorium komputer digunakan untuk "
-                   "praktik pemrograman, pengembangan aplikasi, "
-                   "dan pembelajaran teknologi informasi."
+    "laboratorium": "SMK Informatika Utama memiliki 4 ruang Laboratorium Komputer dalam kondisi baik yang digunakan "
+    "secara khusus untuk praktik pemrograman, jaringan, dan asesmen berbasis komputer."
 }
 
 
